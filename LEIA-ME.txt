@@ -1,0 +1,12 @@
+BOLSINHA KIDS — VERSÃO PARA CELULAR (PWA)
+
+Esta é a versão atual com Mercado de Ações, Casa de Tijolos, Criptomoedas, carteira, personalização e adição de dinheiro.
+
+Para instalar como aplicativo:
+1. Publique todos os arquivos desta pasta em um endereço HTTPS.
+2. Android/Chrome: abra o endereço e escolha Instalar app ou Menu > Instalar aplicativo / Adicionar à tela inicial.
+3. iPhone/Safari: abra o endereço, toque em Compartilhar > Adicionar à Tela de Início.
+
+Não funciona como PWA instalável abrindo o HTML diretamente por file://.
+Depois do primeiro acesso online, o app shell pode abrir sem internet.
+Os dados ficam salvos localmente no aparelho/navegador e não sincronizam automaticamente com outros dispositivos.

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff6e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bolsinha Kids">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Bolsinha Kids</title>
+<style>
+:root{--ink:#3c342f;--muted:#81766d;--cream:#fff8ee;--paper:#fffdf9;--pink:#f5a9b8;--pink2:#ffe2e8;--green:#4d9b72;--green2:#e6f4eb;--gold:#d69b3d;--gold2:#fff0cf;--red:#c65d62;--line:#eee4d8;--shadow:0 8px 28px rgba(91,66,42,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Nunito",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1120px;margin:auto;padding:22px 18px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}.mascot{width:58px;height:58px;border-radius:19px;background:var(--pink2);display:grid;place-items:center;font-size:34px;box-shadow:var(--shadow)}
+h1{font-size:clamp(25px,4vw,34px);margin:0;letter-spacing:-1.2px;color:#7a4a4b}.tagline{font-size:13px;color:var(--muted);margin-top:3px}
+.top-pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:13px;color:#745f51}
+.hero{background:linear-gradient(115deg,#ffe5e9,#fff0cf 62%,#e9f4e8);border:1px solid #f2dfd4;border-radius:25px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow);margin-bottom:18px}
+.hero h2{margin:0 0 6px;font-size:clamp(20px,3vw,27px)}.hero p{margin:0;color:#705f54;line-height:1.45;max-width:600px;font-size:14px}.hero-art{font-size:64px;flex-shrink:0}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.metric{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px 17px;box-shadow:var(--shadow)}
+.metric .label{font-size:12px;color:var(--muted);margin-bottom:6px}.metric .value{font-size:clamp(20px,3vw,27px);font-weight:850;letter-spacing:-.7px}.metric .hint{font-size:11px;color:var(--muted);margin-top:4px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;background:#f4eadf;padding:7px;border-radius:18px;margin:18px 0}
+.tab{background:transparent;border-radius:13px;padding:12px 8px;color:#75675d;font-weight:800;font-size:14px}.tab.active{background:#fff;box-shadow:0 3px 12px rgba(80,60,40,.09);color:#795052}
+.tab .ico{font-size:19px;margin-right:6px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:20px 2px 12px}.section-head h2{margin:0;font-size:21px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:var(--shadow);min-width:0}
+.company-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.logo{width:48px;height:48px;border-radius:15px;background:#f9edf0;display:grid;place-items:center;font-size:27px;flex-shrink:0}.company-name{font-weight:850;font-size:15px}.ticker{font-size:11px;color:var(--muted);margin-top:2px}
+.price{font-size:23px;font-weight:900;letter-spacing:-.5px}.change{font-size:12px;font-weight:800;margin-top:3px}.up{color:var(--green)}.down{color:var(--red)}.neutral{color:var(--muted)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.small-note{font-size:11px;color:var(--muted);line-height:1.35}
+.btn{background:#795052;color:white;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px}.btn:hover{filter:brightness(1.05)}.btn.green{background:var(--green)}.btn.gold{background:#b47b2d}.btn.light{background:#f7ece7;color:#76564f}.btn.danger{background:#a94f54}.btn:disabled{opacity:.42;cursor:not-allowed}
+
+.coin-icon{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:27px;font-weight:900;flex-shrink:0;border:3px solid rgba(255,255,255,.8);box-shadow:inset 0 2px 5px rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.13);text-shadow:0 1px 2px rgba(0,0,0,.22)}
+.coin-preview{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:white;font-size:21px;border:3px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.15);flex-shrink:0}
+.crypto-editor-row{display:grid;grid-template-columns:48px 1fr 62px;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px;margin:8px 0}
+.crypto-editor-row input[type=text]{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;min-width:0}
+.crypto-editor-row input[type=color]{width:58px;height:38px;border:0;background:transparent;padding:0;cursor:pointer}
+@media(max-width:560px){.tabs{gap:4px;padding:5px}.tab{font-size:11px;padding:9px 2px}.tab .ico{display:block;margin:0 0 3px}.crypto-editor-row{grid-template-columns:42px 1fr 50px}.crypto-editor-row input[type=color]{width:48px}}
+
+.product-icon{width:50px;height:50px;border-radius:16px;background:var(--gold2);display:grid;place-items:center;font-size:28px;flex-shrink:0}
+.rate{font-size:22px;font-weight:900;color:#98651f}.product-title{font-weight:850;font-size:15px}.product-desc{font-size:12px;color:var(--muted);line-height:1.45;margin-top:5px;min-height:34px}
+.chip{display:inline-block;border-radius:999px;padding:5px 8px;background:#f5eee6;color:#796b5d;font-size:10px;font-weight:800;margin-top:9px}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.portfolio-card h3{margin:0 0 12px;font-size:16px}.holding{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:center}.holding:first-of-type{border-top:0}.holding-name{font-weight:800;font-size:13px}.holding-sub{font-size:11px;color:var(--muted);margin-top:3px}.holding-right{text-align:right;white-space:nowrap}.holding-value{font-weight:850;font-size:14px}.empty{padding:24px 15px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #e5d6c8;border-radius:16px;font-size:13px;line-height:1.5}
+.notice{background:#f0f6ef;border:1px solid #dcebdc;color:#547253;border-radius:15px;padding:13px 15px;font-size:12px;line-height:1.5;margin:12px 0}
+footer{margin-top:25px;color:#96897e;font-size:11px;line-height:1.5;text-align:center}
+.modal-back{position:fixed;inset:0;background:rgba(48,38,34,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal-back.show{display:flex}.modal{background:#fffdf9;border-radius:22px;padding:22px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.2)}.modal h3{margin:0 0 6px;font-size:20px}.modal p{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 16px}.field-label{font-size:12px;font-weight:800;display:block;margin:12px 0 6px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);outline:none}.modal-actions{display:flex;gap:8px;margin-top:17px}.modal-actions button{flex:1}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#3f5948;color:#fff;padding:12px 17px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:var(--shadow);display:none;z-index:20;max-width:90%;text-align:center}.toast.show{display:block}
+.custom-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.custom-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.custom-row .preview{width:52px;height:52px;border-radius:12px;object-fit:cover;background:#f9edf0;display:grid;place-items:center;font-size:26px;flex-shrink:0}
+.custom-row .editor-fields{flex:1;min-width:0}
+.custom-row input[type=text]{width:100%;min-width:0;padding:9px;border:1px solid var(--line);border-radius:9px;color:var(--ink)}
+.custom-row input[type=file]{display:block;width:100%;font-size:11px;margin-top:7px}
+@media(max-width:560px){.custom-list{grid-template-columns:1fr}}
+.logo img{width:100%;height:100%;object-fit:cover}.custom-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.custom-row{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:13px;padding:9px}.custom-row .preview{width:44px;height:44px;border-radius:11px;object-fit:cover;background:#f9edf0;display:grid;place-items:center;font-size:24px;flex-shrink:0}.custom-row input[type=text]{width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px}.custom-row input[type=file]{display:block;width:100%;font-size:12px;margin-top:7px;cursor:pointer}.modal{max-height:90vh;overflow:auto}@media(max-width:560px){.custom-list{grid-template-columns:1fr}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-grid{grid-template-columns:1fr}.hero{padding:18px}.hero-art{font-size:49px}.app{padding:15px 12px 30px}}
+@media(max-width:420px){.summary{gap:7px}.metric{padding:12px 10px}.metric .label{font-size:10px}.metric .value{font-size:19px}.tab{font-size:12px;padding:11px 3px}.tab .ico{display:block;margin:0 0 3px}.card{padding:12px}.price{font-size:20px}.company-name{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="mascot">🐷</div><div><h1>Bolsinha Kids</h1><div class="tagline">Pequenos investidores, grandes sonhos!</div></div></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="btn green" id="installAppBtn" style="display:none">⬇️ Instalar app</button><button class="btn light" id="openCompanyEditor">⚙️ Editar nomes e fotos</button></div><div class="top-pill">🌟 Minha primeira carteira</div>
+</header>
+<section class="hero">
+  <div><h2>Olá, Ilanah! 💗</h2><p>Seu dinheiro pode passear pelo mercado, descansar na Casa de Tijolos ou ficar guardadinho para seus próximos sonhos.</p></div>
+  <div class="hero-art">🏡💰</div>
+</section>
+<section id="companyEditor" class="card" style="display:none;margin:14px 0 18px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
+    <div><h2 style="margin:0;font-size:20px">🎨 Personalizar empresas</h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px">Edite o nome e escolha uma foto do computador. As alterações são salvas automaticamente.</p></div>
+    <button class="btn light" id="closeCompanyEditor">Fechar</button>
+  </div>
+  <div id="companyEditorRows" class="custom-list"></div>
+</section>
+<section class="summary">
+  <div class="metric"><div class="label">DINHEIRO DISPONÍVEL</div><div class="value" id="cash">R$ 50,00</div><div class="hint">Prontinho para investir ou guardar</div><button class="btn light" style="margin-top:10px;padding:8px 11px" onclick="openDeposit()">＋ Adicionar dinheiro</button></div>
+  <div class="metric"><div class="label">MEUS INVESTIMENTOS</div><div class="value" id="invested">R$ 0,00</div><div class="hint">Ações + criptomoedas + renda fixa</div></div>
+  <div class="metric"><div class="label">MEU PATRIMÔNIO</div><div class="value" id="total">R$ 50,00</div><div class="hint" id="totalHint">Seu dinheiro todo junto</div></div>
+</section>
+<nav class="tabs">
+  <button class="tab active" data-tab="market"><span class="ico">📈</span>Mercado</button>
+  <button class="tab" data-tab="fixed"><span class="ico">🏠</span>Casa de Tijolos</button>
+  <button class="tab" data-tab="crypto"><span class="ico">🪙</span>Criptomoedas</button>
+  <button class="tab" data-tab="portfolio"><span class="ico">💼</span>Meus Papéis</button>
+</nav>
+<main id="content"></main>
+<footer>Jogo educativo com empresas, preços e rendimentos fictícios. Não representa recomendação ou oferta de investimento real.<br>Os dados ficam salvos neste navegador/dispositivo.</footer>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const STORAGE_KEY='bolsinhaKids_v1';
+const companies=[
+ {id:'dis',name:'Disney Magic',ticker:'DIS',emoji:'🏰',price:12.5,about:'Filmes, princesas e personagens mágicos.'},
+ {id:'ply',name:'PlayTube',ticker:'PLY',emoji:'▶️',price:9.5,about:'Vídeos, canais e criadores.'},
+ {id:'cnp',name:'CinePop',ticker:'CNP',emoji:'🎬',price:11,about:'Filmes, séries e desenhos.'},
+ {id:'bba',name:'Bobbie Art',ticker:'BBA',emoji:'🎨',price:8.5,about:'Livros de colorir e desenhos fofos.'},
+ {id:'kps',name:'K-Pop Stars',ticker:'KPS',emoji:'🎤',price:14,about:'Música, idols e grandes shows.'},
+ {id:'dnx',name:'Danonix',ticker:'DNX',emoji:'🥛',price:7.5,about:'Iogurtes e lanchinhos.'},
+ {id:'slm',name:'Slime Factory',ticker:'SLM',emoji:'🫧',price:6.5,about:'Slimes coloridos e brincadeiras.'},
+ {id:'sqw',name:'Squish World',ticker:'SQW',emoji:'🧸',price:10,about:'Pelúcias, squishies e colecionáveis.'},
+ {id:'brb',name:'Barbie Dream',ticker:'BRB',emoji:'👛',price:13,about:'Bonecas, moda e imaginação.'},
+ {id:'twg',name:'Tower Games',ticker:'TWG',emoji:'🪵',price:8,about:'Jogos de equilíbrio e diversão.'}
+];
+
+let companyCustoms={};
+try{companyCustoms=JSON.parse(localStorage.getItem('bolsinhaKids_company_customs')||'{}')}catch(e){}
+function displayCompanyName(c){return companyCustoms[c.id]?.name||c.name}
+function displayCompanyImage(c){
+ const src=companyCustoms[c.id]?.image;
+ return src?`<img src="${src}" alt="">`:c.emoji;
+}
+function safeText(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function saveCompanyCustoms(){localStorage.setItem('bolsinhaKids_company_customs',JSON.stringify(companyCustoms))}
+
+
+const cryptoDefaults=[
+ {id:'pcoin',name:'Porquinho Coin',ticker:'PKC',price:5.00,color:'#e4a23b',symbol:'₱',about:'A moedinha dourada do Bolsinha Kids.'},
+ {id:'dream',name:'Dream Token',ticker:'DRM',price:8.00,color:'#8d72cf',symbol:'✦',about:'Uma moeda para guardar sonhos e objetivos.'},
+ {id:'star',name:'Star Coin',ticker:'STR',price:3.50,color:'#e36b91',symbol:'★',about:'Uma moedinha brilhante e cheia de surpresas.'}
+];
+let cryptoCustoms={};
+try{cryptoCustoms=JSON.parse(localStorage.getItem('bolsinhaKids_crypto_customs')||'{}')}catch(e){}
+function cryptoName(c){return cryptoCustoms[c.id]?.name||c.name}
+function cryptoColor(c){return cryptoCustoms[c.id]?.color||c.color}
+function saveCryptoCustoms(){localStorage.setItem('bolsinhaKids_crypto_customs',JSON.stringify(cryptoCustoms))}
+
+const products=[
+ {id:'pig',name:'Poupança do Porquinho',emoji:'🐷',rate:.005,rateLabel:'0,5% ao mês',term:'Resgate a qualquer momento',days:0,desc:'Um lugar para guardar o dinheiro e vê-lo crescer devagarinho.',risk:'Simulação de baixo risco'},
+ {id:'dad',name:'Tesouro Direto do Papai',emoji:'👨‍👧',rate:.008,rateLabel:'0,8% ao mês',term:'Prazo de 90 dias',days:90,desc:'Na brincadeira, você empresta dinheiro para o governo e recebe juros.',risk:'Simulação de baixo risco de crédito'},
+ {id:'mom',name:'CDB da Mamãe',emoji:'👩‍👧',rate:.01,rateLabel:'1,0% ao mês',term:'Prazo de 90 dias',days:90,desc:'Na brincadeira, você empresta dinheiro para um banco e recebe juros.',risk:'O risco depende do banco'},
+ {id:'house',name:'Construção da Casa',emoji:'🧱',rate:.012,rateLabel:'1,2% ao mês',term:'Prazo de 365 dias',days:365,desc:'Um investimento de longo prazo: cada tijolinho ajuda a construir um sonho.',risk:'Dinheiro reservado por mais tempo'}
+];
+const today=()=>new Date().toISOString().slice(0,10);
+const monthKey=()=>new Date().toISOString().slice(0,7);
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct=n=>(n>=0?'+':'')+(n*100).toFixed(2).replace('.',',')+'%';
+const datePlus=(date,days)=>{let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)};
+function freshState(){
+ const prices=Object.fromEntries(companies.map(c=>[c.id,c.price]));
+ const coinPrices=Object.fromEntries(cryptoDefaults.map(c=>[c.id,c.price]));
+ return {cash:50,shares:{},cryptoShares:{},fixed:[],history:[{date:today(),text:'Mesada inicial',amount:50}],lastAllowance:monthKey(),lastMarket:today(),lastYield:today(),marketPrices:prices,previousPrices:{...prices},cryptoPrices:coinPrices,previousCryptoPrices:{...coinPrices}};
+}
+let state;
+try{state=JSON.parse(localStorage.getItem(STORAGE_KEY))||freshState()}catch(e){state=freshState()}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+state.cryptoShares=state.cryptoShares||{};
+state.cryptoPrices=state.cryptoPrices||Object.fromEntries(cryptoDefaults.map(c=>[c.id,c.price]));
+state.previousCryptoPrices=state.previousCryptoPrices||{...state.cryptoPrices};
+cryptoDefaults.forEach(c=>{if(!state.cryptoPrices[c.id])state.cryptoPrices[c.id]=c.price});
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function applyCalendar(){
+ const now=today(), month=monthKey();
+ state.marketPrices=state.marketPrices||Object.fromEntries(companies.map(c=>[c.id,c.price]));
+ state.previousPrices=state.previousPrices||{...state.marketPrices};
+ companies.forEach(c=>{if(state.marketPrices[c.id])c.price=state.marketPrices[c.id]});
+ if(state.lastAllowance!==month){
+   state.cash+=50;state.lastAllowance=month;
+   state.history.unshift({date:now,text:'Mesada mensal recebida',amount:50});
+   notify('Oba! Sua mesada de R$ 50,00 chegou! 💗');
+ }
+ if(state.lastMarket!==now){
+   state.previousPrices={...state.marketPrices};
+   state.previousCryptoPrices={...state.cryptoPrices};
+   let cursor=new Date(state.lastMarket+'T12:00:00');
+   const end=new Date(now+'T12:00:00');
+   while(cursor<end){
+     companies.forEach(c=>{let change=(Math.random()*.06)-.03;state.marketPrices[c.id]=Math.max(2,+(state.marketPrices[c.id]*(1+change)).toFixed(2));});
+     cryptoDefaults.forEach(c=>{let change=(Math.random()*.16)-.08;state.cryptoPrices[c.id]=Math.max(.25,+(state.cryptoPrices[c.id]*(1+change)).toFixed(2));});
+     cursor.setDate(cursor.getDate()+1);
+   }
+   companies.forEach(c=>{c.price=state.marketPrices[c.id]});
+   state.lastMarket=now;
+ }
+ if(state.lastYield!==now){
+   const elapsed=Math.max(0,Math.round((new Date(now+'T12:00:00')-new Date(state.lastYield+'T12:00:00'))/86400000));
+   state.fixed.forEach(h=>{const p=products.find(x=>x.id===h.productId);if(p)h.value=+(h.value*Math.pow(1+p.rate,elapsed/30)).toFixed(2)});
+   state.lastYield=now;
+ }
+ save();
+}
+applyCalendar();
+let activeTab='market';
+function totalShares(){return Object.entries(state.shares).reduce((sum,[id,h])=>{const c=companies.find(x=>x.id===id);return sum+(c?c.price*h.qty:0)},0)}
+function totalFixed(){return state.fixed.reduce((s,h)=>s+h.value,0)}
+function totalCrypto(){return Object.entries(state.cryptoShares).reduce((sum,[id,h])=>sum+(state.cryptoPrices[id]||0)*(h.qty||0),0)}
+function invested(){return totalShares()+totalCrypto()+totalFixed()}
+function renderSummary(){
+ document.getElementById('cash').textContent=money(state.cash);
+ document.getElementById('invested').textContent=money(invested());
+ document.getElementById('total').textContent=money(state.cash+invested());
+}
+function marketView(){
+ return `<div class="section-head"><div><h2>📈 Mercado de Ações</h2><p>Escolha empresas que você conhece e compre pedacinhos delas.</p></div><span class="chip">10 empresas</span></div>
+ <div class="notice">💡 O preço das ações muda uma vez por dia neste jogo. Às vezes sobe, às vezes cai. Isso faz parte de investir!</div>
+ <div class="grid">${companies.map(c=>{const prev=state.previousPrices[c.id]||c.price;const variation=(c.price-prev)/prev;return `<article class="card">
+ <div class="company-top"><div class="logo">${displayCompanyImage(c)}</div><div><div class="company-name">${safeText(displayCompanyName(c))}</div><div class="ticker">${c.ticker} · ${c.about}</div></div></div>
+ <div class="price">${money(c.price)}</div>
+ <div class="change ${variation>0?'up':variation<0?'down':'neutral'}" style="font-size:14px;margin-top:5px">
+   ${variation>0?'▲':variation<0?'▼':'●'}
+   ${variation>0?'+':variation<0?'−':''}${money(Math.abs(c.price-prev))}
+   <span style="font-weight:700">(${variation===0?'0,00%':pct(variation)})</span>
+ </div>
+ <div class="card-foot"><div class="small-note">Variação desde a última atualização diária</div><button class="btn" onclick="openBuy('${c.id}')">Comprar</button></div>
+ </article>`}).join('')}</div>`;
+}
+
+function cryptoMarketView(){
+ return `<div class="section-head"><div><h2>🪙 Mercado de Criptomoedas</h2><p>Conheça moedas digitais fictícias e acompanhe suas oscilações.</p></div><button class="btn light" onclick="openCryptoEditor()">⚙️ Criar e editar moedas</button></div>
+ <div class="notice">🪙 Neste mercado de brincadeira existem três criptomoedas. Seus preços mudam uma vez por dia e podem oscilar mais que as ações. Criptomoedas são investimentos de alto risco na vida real — aqui tudo é simulado, sem dinheiro de verdade.</div>
+ <div class="grid">${cryptoDefaults.map(c=>{const price=state.cryptoPrices[c.id]||c.price,prev=state.previousCryptoPrices[c.id]||price,variation=prev?(price-prev)/prev:0;return `<article class="card">
+ <div class="company-top"><div class="coin-icon" style="background:radial-gradient(circle at 30% 25%,#ffffff88,${cryptoColor(c)} 58%,#33333333)">${c.symbol}</div><div><div class="company-name">${safeText(cryptoName(c))}</div><div class="ticker">${c.ticker} · ${c.about}</div></div></div>
+ <div class="price">${money(price)}</div>
+ <div class="change ${variation>0?'up':variation<0?'down':'neutral'}" style="font-size:14px;margin-top:5px">${variation>0?'▲':variation<0?'▼':'●'} ${variation>0?'+':variation<0?'−':''}${money(Math.abs(price-prev))} <span style="font-weight:700">(${variation===0?'0,00%':pct(variation)})</span></div>
+ <div class="card-foot"><div class="small-note">Variação diária simulada</div><button class="btn" onclick="openCryptoBuy('${c.id}')">Comprar</button></div>
+ </article>`}).join('')}</div>`;
+}
+function openCryptoEditor(){
+ const rows=cryptoDefaults.map(c=>`<div class="crypto-editor-row">
+ <div class="coin-preview" style="background:${cryptoColor(c)}">${c.symbol}</div>
+ <div><label class="field-label" style="margin:0 0 4px">Nome da moeda ${c.ticker}</label><input type="text" id="cryptoName_${c.id}" maxlength="24" value="${safeText(cryptoName(c))}"></div>
+ <div><label class="field-label" style="margin:0 0 4px">Cor</label><input type="color" id="cryptoColor_${c.id}" value="${cryptoColor(c)}" aria-label="Cor da moeda"></div>
+ </div>`).join('');
+ showModal(`<h3>🪙 Criar e editar criptomoedas</h3><p>Personalize as três moedas do jogo. Escolha um nome e uma cor para cada uma. Os preços e as carteiras já existentes serão preservados.</p>${rows}<div class="modal-actions"><button class="btn light" onclick="closeModal()">Cancelar</button><button class="btn green" onclick="saveCryptoEditor()">Salvar moedas</button></div>`);
+}
+function saveCryptoEditor(){
+ cryptoDefaults.forEach(c=>{
+  const name=(document.getElementById('cryptoName_'+c.id).value||'').trim();
+  const color=document.getElementById('cryptoColor_'+c.id).value;
+  cryptoCustoms[c.id]={name:name||c.name,color};
+ });
+ saveCryptoCustoms();closeModal();render();notify('Suas três criptomoedas foram personalizadas! 🪙');
+}
+function openCryptoBuy(id){
+ const c=cryptoDefaults.find(x=>x.id===id),price=state.cryptoPrices[id]||c.price;
+ showModal(`<h3>🪙 Comprar ${safeText(cryptoName(c))}</h3><p>Uma moeda custa <b>${money(price)}</b>. Você pode comprar frações de criptomoeda nesta simulação.</p><label class="field-label">Quantidade de moedas</label><input class="field" id="cryptoQty" type="number" min="0.01" step="0.01" value="1"><p style="margin-top:9px">Seu saldo: <b>${money(state.cash)}</b></p><div class="modal-actions"><button class="btn light" onclick="closeModal()">Voltar</button><button class="btn green" onclick="buyCrypto('${id}')">Confirmar compra</button></div>`);
+}
+function buyCrypto(id){
+ const c=cryptoDefaults.find(x=>x.id===id),qty=Math.round(Number(document.getElementById('cryptoQty').value)*10000)/10000,price=state.cryptoPrices[id]||c.price,cost=qty*price;
+ if(!Number.isFinite(qty)||qty<=0||cost>state.cash){notify('Confira a quantidade e seu saldo disponível.');return}
+ state.cash=+(state.cash-cost).toFixed(2);
+ const h=state.cryptoShares[id]||{qty:0,cost:0};h.qty=+(h.qty+qty).toFixed(4);h.cost=+(h.cost+cost).toFixed(2);state.cryptoShares[id]=h;
+ state.history.unshift({date:today(),text:`Compra de ${qty} ${cryptoName(c)}`,amount:-cost});save();closeModal();render();notify('Criptomoeda comprada! 🪙');
+}
+function openCryptoSell(id){
+ const c=cryptoDefaults.find(x=>x.id===id),h=state.cryptoShares[id];
+ showModal(`<h3>Vender ${safeText(cryptoName(c))}</h3><p>Você tem <b>${h.qty}</b> moeda(s). Preço atual: <b>${money(state.cryptoPrices[id]||c.price)}</b>.</p><label class="field-label">Quantidade para vender</label><input class="field" id="cryptoSellQty" type="number" min="0.0001" max="${h.qty}" step="0.0001" value="${Math.min(h.qty,1)}"><div class="modal-actions"><button class="btn light" onclick="closeModal()">Voltar</button><button class="btn" onclick="sellCrypto('${id}')">Confirmar venda</button></div>`);
+}
+function sellCrypto(id){
+ const c=cryptoDefaults.find(x=>x.id===id),h=state.cryptoShares[id],qty=Math.round(Number(document.getElementById('cryptoSellQty').value)*10000)/10000;
+ if(!h||!Number.isFinite(qty)||qty<=0||qty>h.qty){notify('Quantidade inválida.');return}
+ const price=state.cryptoPrices[id]||c.price,proceeds=+(qty*price).toFixed(2),avg=h.cost/h.qty;
+ h.qty=+(h.qty-qty).toFixed(4);h.cost=Math.max(0,+(h.cost-avg*qty).toFixed(2));
+ if(h.qty<0.00005)delete state.cryptoShares[id];
+ state.cash=+(state.cash+proceeds).toFixed(2);state.history.unshift({date:today(),text:`Venda de ${qty} ${cryptoName(c)}`,amount:proceeds});
+ save();closeModal();render();notify('Criptomoeda vendida! O valor voltou ao seu saldo.');
+}
+
+function fixedView(){
+ return `<div class="section-head"><div><h2>🏠 Casa de Tijolos do Porquinho</h2><p>Um cantinho para guardar dinheiro e receber rendimentos.</p></div></div>
+ <div class="notice">🧱 Pense na renda fixa como construir uma casa: você coloca tijolinhos hoje e acompanha o crescimento ao longo do tempo. As taxas abaixo são inventadas para aprender brincando.</div>
+ <div class="grid">${products.map(p=>`<article class="card">
+ <div class="company-top"><div class="product-icon">${p.emoji}</div><div><div class="product-title">${p.name}</div><div class="ticker">${p.term}</div></div></div>
+ <div class="rate">${p.rateLabel}</div><div class="product-desc">${p.desc}</div>
+ <span class="chip">${p.risk}</span>
+ <div class="card-foot"><div class="small-note">Rendimento simulado</div><button class="btn gold" onclick="openFixed('${p.id}')">Guardar</button></div>
+ </article>`).join('')}</div>
+ <div class="notice">📚 Na vida real, poupança, Tesouro Direto e CDB têm regras, riscos, impostos e formas de resgate diferentes. Aqui usamos exemplos simplificados.</div>`;
+}
+function portfolioView(){
+ const shareRows=Object.entries(state.shares).filter(([id,h])=>h.qty>0).map(([id,h])=>{const c=companies.find(x=>x.id===id);if(!c)return '';const value=c.price*h.qty;const cost=h.cost||0;const profit=value-cost;return `<div class="holding"><div><div class="holding-name">${displayCompanyImage(c)} ${safeText(displayCompanyName(c))}</div><div class="holding-sub">${h.qty} ação(ões) · custo ${money(cost)}</div></div><div class="holding-right"><div class="holding-value">${money(value)}</div><div class="change ${profit>=0?'up':'down'}">${profit>=0?'+':''}${money(profit)}</div><button class="btn light" style="padding:6px 9px;margin-top:5px" onclick="openSell('${id}')">Vender</button></div></div>`}).join('');
+ const cryptoRows=Object.entries(state.cryptoShares).filter(([id,h])=>h.qty>0).map(([id,h])=>{
+  const c=cryptoDefaults.find(x=>x.id===id);if(!c)return '';
+  const price=state.cryptoPrices[id]||c.price,value=price*h.qty,profit=value-(h.cost||0);
+  return `<div class="holding"><div><div class="holding-name"><span class="coin-preview" style="display:inline-grid;vertical-align:middle;width:25px;height:25px;font-size:12px;background:${cryptoColor(c)}">${c.symbol}</span> ${safeText(cryptoName(c))}</div><div class="holding-sub">${h.qty} moeda(s) · custo ${money(h.cost||0)}</div></div><div class="holding-right"><div class="holding-value">${money(value)}</div><div class="change ${profit>=0?'up':'down'}">${profit>=0?'+':''}${money(profit)}</div><button class="btn light" style="padding:6px 9px;margin-top:5px" onclick="openCryptoSell('${id}')">Vender</button></div></div>`;
+ }).join('');
+ const fixedRows=state.fixed.map((h,i)=>{const p=products.find(x=>x.id===h.productId);if(!p)return '';const matured=!p.days||today()>=h.maturity;const gain=h.value-h.principal;return `<div class="holding"><div><div class="holding-name">${p.emoji} ${p.name}</div><div class="holding-sub">Aplicado ${money(h.principal)} · ${p.days?('resgate em '+new Date(h.maturity+'T12:00:00').toLocaleDateString('pt-BR')):'liquidez imediata'}</div></div><div class="holding-right"><div class="holding-value">${money(h.value)}</div><div class="change ${gain>=0?'up':'down'}">${gain>=0?'+':''}${money(gain)}</div><button class="btn light" style="padding:6px 9px;margin-top:5px" ${matured?'':'disabled'} onclick="redeem(${i})">${matured?'Resgatar':'No prazo'}</button></div></div>`}).join('');
+ const history=state.history.slice(0,8).map(x=>`<div class="holding"><div><div class="holding-name">${x.text}</div><div class="holding-sub">${new Date(x.date+'T12:00:00').toLocaleDateString('pt-BR')}</div></div><div class="holding-value">${x.amount>=0?'+':''}${money(x.amount)}</div></div>`).join('');
+ return `<div class="section-head"><div><h2>💼 Meus Papéis</h2><p>Tudo o que você já comprou e guardou.</p></div></div>
+ <div class="summary" style="margin-top:10px"><div class="metric"><div class="label">AÇÕES</div><div class="value">${money(totalShares())}</div></div><div class="metric"><div class="label">CRIPTOMOEDAS</div><div class="value">${money(totalCrypto())}</div></div><div class="metric"><div class="label">RENDA FIXA</div><div class="value">${money(totalFixed())}</div></div><div class="metric"><div class="label">SALDO LIVRE</div><div class="value">${money(state.cash)}</div></div></div>
+ <div class="portfolio-grid"><section class="card portfolio-card"><h3>📈 Minhas ações</h3>${shareRows||'<div class="empty">Você ainda não comprou ações.<br>Visite o Mercado para escolher sua primeira empresa!</div>'}</section>
+ <section class="card portfolio-card"><h3>🪙 Minhas criptomoedas</h3>${cryptoRows||'<div class="empty">Você ainda não comprou criptomoedas.<br>Visite a aba Criptomoedas para conhecer as moedas!</div>'}</section>
+ <section class="card portfolio-card"><h3>🏠 Minha Casa de Tijolos</h3>${fixedRows||'<div class="empty">Sua casa ainda está vazia.<br>Escolha um investimento para colocar o primeiro tijolinho!</div>'}</section></div>
+ <section class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">🧾 Histórico de atividades</h3>${history||'<div class="empty">Suas compras e rendimentos aparecerão aqui.</div>'}</section>
+ <div class="notice">Seu patrimônio é a soma do dinheiro disponível, do valor atual das ações e dos investimentos de renda fixa.</div>`;
+}
+function render(){
+ renderSummary();
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===activeTab));
+ const content=document.getElementById('content');
+ content.innerHTML=activeTab==='market'?marketView():activeTab==='fixed'?fixedView():activeTab==='crypto'?cryptoMarketView():portfolioView();
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.tab;render()}));
+
+
+function openCompanyEditor(){
+ const panel=document.getElementById('companyEditor');
+ panel.style.display='block';
+ buildCompanyEditor();
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeCompanyEditor(){document.getElementById('companyEditor').style.display='none'}
+function buildCompanyEditor(){
+ const holder=document.getElementById('companyEditorRows');
+ holder.innerHTML=companies.map(c=>{
+   const item=companyCustoms[c.id]||{};
+   const preview=item.image?`<img class="preview" src="${item.image}" alt="">`:`<div class="preview">${c.emoji}</div>`;
+   return `<div class="custom-row" data-company="${c.id}">
+     ${preview}
+     <div class="editor-fields">
+       <input type="text" class="company-name-input" maxlength="32" value="${safeText(displayCompanyName(c))}" aria-label="Nome da empresa">
+       <label class="upload-label" style="display:block;margin-top:7px;font-size:11px;font-weight:700;color:#536b55">📷 Escolher foto\n       <input type="file" class="company-image-input" accept="image/*" aria-label="Escolher foto para ${safeText(c.name)}" style="display:block;width:100%;font-size:12px;margin-top:4px;cursor:pointer"></label>
+       <div class="small-note">Imagem JPG, PNG ou WEBP</div>
+       <button type="button" class="btn light reset-company" style="font-size:11px;padding:6px 9px;margin-top:5px">Restaurar original</button>
+     </div>
+   </div>`;
+ }).join('');
+ holder.querySelectorAll('.custom-row').forEach(row=>{
+   const id=row.dataset.company;
+   const nameInput=row.querySelector('.company-name-input');
+   const imageInput=row.querySelector('.company-image-input');
+   const resetButton=row.querySelector('.reset-company');
+   nameInput.addEventListener('change',()=>{
+     const c=companies.find(x=>x.id===id);
+     companyCustoms[id]=companyCustoms[id]||{};
+     companyCustoms[id].name=nameInput.value.trim()||c.name;
+     saveCompanyCustoms();render();notify('Nome atualizado! 💗');
+   });
+   imageInput.addEventListener('change',()=>{
+     const file=imageInput.files&&imageInput.files[0];
+     if(!file)return;
+     if(!file.type.startsWith('image/')){notify('Escolha um arquivo de imagem.');imageInput.value='';return}
+     if(file.size>10*1024*1024){notify('Escolha uma imagem de até 10 MB.');imageInput.value='';return}
+     const reader=new FileReader();
+     reader.onload=()=>{
+       const img=new Image();
+       img.onload=()=>{
+         const canvas=document.createElement('canvas');
+         const max=360,scale=Math.min(1,max/Math.max(img.width,img.height));
+         canvas.width=Math.max(1,Math.round(img.width*scale));
+         canvas.height=Math.max(1,Math.round(img.height*scale));
+         canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+         companyCustoms[id]=companyCustoms[id]||{};
+         companyCustoms[id].image=canvas.toDataURL('image/jpeg',0.76);
+         try{
+           saveCompanyCustoms();
+           buildCompanyEditor();render();
+           notify('Foto atualizada e salva! 📷');
+         }catch(err){notify('Não foi possível salvar: armazenamento cheio. Tente uma imagem menor.')}
+       };
+       img.onerror=()=>notify('Não foi possível abrir essa imagem.');
+       img.src=reader.result;
+     };
+     reader.readAsDataURL(file);
+   });
+   resetButton.addEventListener('click',()=>{
+     delete companyCustoms[id];saveCompanyCustoms();buildCompanyEditor();render();notify('Empresa restaurada ao original.');
+   });
+ });
+}
+document.getElementById('openCompanyEditor').addEventListener('click',openCompanyEditor);
+document.getElementById('closeCompanyEditor').addEventListener('click',closeCompanyEditor);
+
+function showModal(html){document.getElementById('modal').innerHTML=html;document.getElementById('modalBack').classList.add('show')}
+function closeModal(){document.getElementById('modalBack').classList.remove('show')}
+document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
+
+function openDeposit(){
+ showModal(`<h3>🐷 Adicionar dinheiro</h3>
+ <p>Recebeu mesada, presente ou algum dinheirinho extra? Registre aqui para aumentar o saldo da Ilanah.</p>
+ <label class="field-label">Valor recebido (R$)</label>
+ <input class="field" id="depositAmount" type="number" min="0.01" step="0.01" placeholder="Ex.: 20,00">
+ <label class="field-label" style="display:block;margin-top:12px">De onde veio esse dinheiro?</label>
+ <input class="field" id="depositSource" class="field" type="text" maxlength="50" value="Mesada extra" placeholder="Ex.: Presente da vovó">
+ <div class="modal-actions"><button class="btn light" onclick="closeModal()">Cancelar</button><button class="btn green" onclick="addDeposit()">Adicionar ao saldo</button></div>`);
+}
+function addDeposit(){
+ const amount=Math.round(Number(document.getElementById('depositAmount').value)*100)/100;
+ const source=(document.getElementById('depositSource').value||'Dinheiro extra').trim().slice(0,50);
+ if(!Number.isFinite(amount)||amount<=0){notify('Digite um valor válido para adicionar.');return}
+ state.cash=+(state.cash+amount).toFixed(2);
+ state.history.unshift({date:today(),text:source||'Dinheiro extra recebido',amount:amount});
+ save();closeModal();render();notify(`${money(amount)} adicionados ao saldo! 💗`);
+}
+
+function openBuy(id){const c=companies.find(x=>x.id===id);showModal(`<h3>Comprar ${safeText(displayCompanyName(c))}</h3><p>Uma ação custa <b>${money(c.price)}</b>. Quanto você quer comprar?</p><label class="field-label">Quantidade de ações</label><input class="field" id="qty" type="number" min="1" step="1" value="1"><p style="margin-top:9px">Seu saldo: <b>${money(state.cash)}</b></p><div class="modal-actions"><button class="btn light" onclick="closeModal()">Voltar</button><button class="btn green" onclick="buy('${id}')">Confirmar compra</button></div>`)}
+function buy(id){const c=companies.find(x=>x.id===id);const qty=Math.floor(Number(document.getElementById('qty').value));const cost=qty*c.price;if(!qty||qty<1||cost>state.cash){notify('Confira a quantidade e seu saldo disponível.');return}state.cash-=cost;const h=state.shares[id]||{qty:0,cost:0};h.qty+=qty;h.cost+=cost;state.shares[id]=h;state.history.unshift({date:today(),text:`Compra de ${qty} ação(ões) de ${displayCompanyName(c)}`,amount:-cost});save();closeModal();render();notify('Compra realizada! Você virou acionista! 🎉')}
+function openSell(id){const c=companies.find(x=>x.id===id);const h=state.shares[id];showModal(`<h3>Vender ${safeText(displayCompanyName(c))}</h3><p>Você tem <b>${h.qty}</b> ação(ões). O preço atual é <b>${money(c.price)}</b> por ação.</p><label class="field-label">Quantidade para vender</label><input class="field" id="qty" type="number" min="1" max="${h.qty}" step="1" value="1"><div class="modal-actions"><button class="btn light" onclick="closeModal()">Voltar</button><button class="btn" onclick="sell('${id}')">Confirmar venda</button></div>`)}
+function sell(id){const c=companies.find(x=>x.id===id),h=state.shares[id],qty=Math.floor(Number(document.getElementById('qty').value));if(!qty||qty<1||qty>h.qty){notify('Quantidade inválida.');return}const proceeds=qty*c.price;const avg=h.cost/h.qty;h.qty-=qty;h.cost=Math.max(0,h.cost-avg*qty);if(!h.qty)delete state.shares[id];state.cash+=proceeds;state.history.unshift({date:today(),text:`Venda de ${qty} ação(ões) de ${displayCompanyName(c)}`,amount:proceeds});save();closeModal();render();notify('Venda concluída! Dinheiro voltou para seu saldo.')}
+function openFixed(id){const p=products.find(x=>x.id===id);showModal(`<h3>${p.emoji} ${p.name}</h3><p>${p.desc}<br><br>Rendimento simulado: <b>${p.rateLabel}</b><br>Prazo: <b>${p.term}</b></p><label class="field-label">Quanto deseja guardar?</label><input class="field" id="amount" type="number" min="1" step="0.01" value="10"><p style="margin-top:9px">Seu saldo: <b>${money(state.cash)}</b></p><div class="modal-actions"><button class="btn light" onclick="closeModal()">Voltar</button><button class="btn gold" onclick="investFixed('${id}')">Guardar dinheiro</button></div>`)}
+function investFixed(id){const p=products.find(x=>x.id===id),amount=Number(document.getElementById('amount').value);if(!amount||amount<=0||amount>state.cash){notify('Confira o valor e seu saldo disponível.');return}state.cash-=amount;state.fixed.push({productId:id,principal:amount,value:amount,start:today(),maturity:p.days?datePlus(today(),p.days):today()});state.history.unshift({date:today(),text:`Aplicação em ${p.name}`,amount:-amount});save();closeModal();render();notify('Dinheiro guardado na Casa de Tijolos! 🧱')}
+function redeem(i){const h=state.fixed[i];if(!h)return;const p=products.find(x=>x.id===h.productId);if(p.days&&today()<h.maturity){notify('Esse investimento ainda está no prazo combinado.');return}state.cash+=h.value;state.history.unshift({date:today(),text:`Resgate de ${p.name}`,amount:h.value});state.fixed.splice(i,1);save();render();notify('Investimento resgatado! Muito bem! 🐷')}
+
+// Instalação como aplicativo (PWA). Requer hospedagem HTTPS.
+let deferredInstallPrompt=null;
+const installAppBtn=document.getElementById('installAppBtn');
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ if(installAppBtn)installAppBtn.style.display='inline-block';
+});
+if(installAppBtn){
+ installAppBtn.addEventListener('click',async()=>{
+  if(!deferredInstallPrompt){
+   notify('Use o menu do navegador e escolha "Adicionar à tela inicial".');
+   return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installAppBtn.style.display='none';
+ });
+}
+window.addEventListener('appinstalled',()=>{
+ if(installAppBtn)installAppBtn.style.display='none';
+ notify('Bolsinha Kids instalado! 💗');
+});
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+
+render();
+</script>
+</body>
+</html>
