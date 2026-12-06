@@ -80,7 +80,8 @@ footer{margin-top:25px;color:#96897e;font-size:11px;line-height:1.5;text-align:c
   <div id="companyEditorRows" class="custom-list"></div>
 </section>
 <section class="summary">
-  <div class="metric"><div class="label">DINHEIRO DISPONÍVEL</div><div class="value" id="cash">R$ 50,00</div><div class="hint">Prontinho para investir ou guardar</div><button class="btn light" style="margin-top:10px;padding:8px 11px" onclick="openDeposit()">＋ Adicionar dinheiro</button></div>
+  <div class="metric"><div class="label">DINHEIRO DISPONÍVEL</div><div class="value" id="cash">R$ 50,00</div><div class="hint">Prontinho para investir ou guardar</div><button class="btn light" style="margin-top:10px;padding:8px 11px" onclick="openDeposit()">＋ Adicionar dinheiro</button>
+  <button class="btn light" style="margin-top:7px;padding:8px 11px" onclick="openWithdrawal()">− Retirar dinheiro</button></div>
   <div class="metric"><div class="label">MEUS INVESTIMENTOS</div><div class="value" id="invested">R$ 0,00</div><div class="hint">Ações + criptomoedas + renda fixa</div></div>
   <div class="metric"><div class="label">MEU PATRIMÔNIO</div><div class="value" id="total">R$ 50,00</div><div class="hint" id="totalHint">Seu dinheiro todo junto</div></div>
 </section>
@@ -388,6 +389,27 @@ function addDeposit(){
  state.cash=+(state.cash+amount).toFixed(2);
  state.history.unshift({date:today(),text:source||'Dinheiro extra recebido',amount:amount});
  save();closeModal();render();notify(`${money(amount)} adicionados ao saldo! 💗`);
+}
+
+
+function openWithdrawal(){
+ showModal(`<h3>💵 Retirar dinheiro</h3>
+ <p>Informe quanto deseja retirar do saldo disponível. Depois de confirmar, você poderá entregar esse valor em dinheiro físico para a Ilanah.</p>
+ <label class="field-label">Valor da retirada (R$)</label>
+ <input class="field" id="withdrawAmount" type="number" min="0.01" step="0.01" placeholder="Ex.: 20,00">
+ <label class="field-label" style="display:block;margin-top:12px">Observação (opcional)</label>
+ <input class="field" id="withdrawReason" type="text" maxlength="50" value="Retirada em dinheiro" placeholder="Ex.: Dinheiro para passeio">
+ <p style="margin-top:10px">Saldo disponível: <b>${money(state.cash)}</b></p>
+ <div class="modal-actions"><button class="btn light" onclick="closeModal()">Cancelar</button><button class="btn green" onclick="confirmWithdrawal()">Confirmar retirada</button></div>`);
+}
+function confirmWithdrawal(){
+ const amount=Math.round(Number(document.getElementById('withdrawAmount').value)*100)/100;
+ const reason=(document.getElementById('withdrawReason').value||'Retirada em dinheiro').trim().slice(0,50);
+ if(!Number.isFinite(amount)||amount<=0){notify('Digite um valor válido para retirar.');return}
+ if(amount>state.cash){notify('Saldo insuficiente. Você só pode retirar o dinheiro disponível.');return}
+ state.cash=+(state.cash-amount).toFixed(2);
+ state.history.unshift({date:today(),text:reason||'Retirada em dinheiro',amount:-amount});
+ save();closeModal();render();notify(`${money(amount)} retirados do saldo. Entregue o dinheiro à Ilanah! 💗`);
 }
 
 function openBuy(id){const c=companies.find(x=>x.id===id);showModal(`<h3>Comprar ${safeText(displayCompanyName(c))}</h3><p>Uma ação custa <b>${money(c.price)}</b>. Quanto você quer comprar?</p><label class="field-label">Quantidade de ações</label><input class="field" id="qty" type="number" min="1" step="1" value="1"><p style="margin-top:9px">Seu saldo: <b>${money(state.cash)}</b></p><div class="modal-actions"><button class="btn light" onclick="closeModal()">Voltar</button><button class="btn green" onclick="buy('${id}')">Confirmar compra</button></div>`)}
